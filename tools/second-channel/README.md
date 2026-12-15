@@ -9,3 +9,4 @@ Run from the tools/ folder so gt_engine.py is importable (copy these next to gt_
 - Always `RHVoice-test -q max -R 48000`, no pitch/speed tricks (they muffle the voice), then EQ:
   `highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=4,treble=g=3:f=7000,acompressor=threshold=-20dB:ratio=3:attack=5:release=60`
 - Install: `apt-get update && apt-get install -y rhvoice rhvoice-english`
+- whatif01_moon.py: 'What if...?' sample. Star (voice 2) asks, owl (voice 5) explains; music ducks from 0.32 to 0.08 under narration; captions on screen.
