@@ -1,0 +1,42 @@
+# Grid Tricks – how Shorts are made and posted
+
+## Posting (automatic, Zapier)
+- Zapier workflow "Grid Tricks – Post Next Short" checks every hour and posts at 7am, 12pm, 6pm Darwin time until 13 Jan 2027, then 12pm daily from 14 Jan 2027.
+- It takes the lowest-named `queue/NN-slug.mp4`, uses `queue/NN-slug.json` (`title`, `description`) for the YouTube title/description, posts it public, then deletes both files from `queue/`.
+
+## Queue rules
+- File names: `NN-short-slug.mp4` + `NN-short-slug.json`, NN = next number after the highest used (see `posted/README.md` and `queue/`). Lowercase letters, digits and hyphens only.
+- JSON: `{"title": "...", "description": "One Excel trick a day. Follow Grid Tricks for more.\nWorks in <versions>."}`. Title <= 100 chars, no hashtags, no leading number.
+- Target queue size: 3 Shorts before 14 Jan 2027 (Darwin), 2 Shorts from 14 Jan 2027.
+
+## Making a Short
+- Engine: `tools/gt_engine.py` (1080x1920, 30fps, dark theme, Inter font, original lo-fi music + synced SFX, loudness -14 LUFS). Needs `pip install cairocffi numpy --break-system-packages` and ffmpeg.
+- Copy the pattern of `tools/short02_ctrl_t.py` / `tools/short03_flash_fill.py`: hook (0-3s) → old way (3-8s) → new way with keycaps/animated sheet (8-15s) → 3 benefit ticks (15-21s) → outro "Follow for 1 Excel trick a day" + "Save this for later".
+- Run with stills first (`python3 tools/shortNN_x.py stills/x 1.5 6 10 14 18 22`), look at them, then render (`python3 tools/shortNN_x.py outNN` → `outNN.mp4`).
+- Accuracy rules: every formula, shortcut, result and version claim must be correct. Compute sheet numbers in code. If unsure a shortcut/function exists in the stated versions, pick a different trick. General Excel tips only, never financial advice.
+- Style: plain, natural wording. No hashtags in titles. No copyrighted music or images.
+
+## Trick list (status)
+| # | Trick | Status |
+|---|---|---|
+| 01 | XLOOKUP vs VLOOKUP | posted |
+| 02 | Ctrl+T format as table | posted |
+| 03 | Flash Fill (Ctrl+E) | queued |
+| – | UNIQUE (remove duplicates with a formula) | todo |
+| – | SUMIFS (total by supplier and month) | todo |
+| – | Ctrl+; (insert today's date) | todo |
+| – | FILTER (list that updates itself) | todo |
+| – | Conditional formatting: overdue invoices in red | todo |
+| – | TEXTSPLIT (Excel 365) | todo |
+| – | F4 to lock cell references ($) | todo |
+| – | Alt+= AutoSum | todo |
+| – | Go To Special > Blanks (delete blank rows) | todo |
+| – | IFERROR to hide #N/A | todo |
+| – | COUNTIFS with two conditions | todo |
+| – | Freeze Panes | todo |
+| – | Ctrl+Shift+L filters | todo |
+| – | Data validation drop-down list | todo |
+| – | TRIM to fix lookups broken by spaces | todo |
+| – | EOMONTH month-end dates | todo |
+| – | Paste Special > Values (Ctrl+Alt+V) | todo |
+| – | SORTBY | todo |
