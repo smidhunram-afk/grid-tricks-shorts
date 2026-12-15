@@ -4,7 +4,8 @@ import numpy as np
 import char01_merged_cells as C
 from gt_engine import SR, render, mux, make_music
 
-VOICES = {"sheet": ("clb", 1.12), "calc": ("bdl", 1.30)}  # RHVoice voice, pitch factor
+VOICES = {"sheet": "slt", "calc": "bdl"}  # Midhun's picks: voice 2 (woman, US) and voice 5 (man, US)
+EQ = "highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=4,treble=g=3:f=7000,acompressor=threshold=-20dB:ratio=3:attack=5:release=60"
 SCRIPT = [
     ("calc", "Why do you look so stressed?"),
     ("sheet", "Someone merged cells. Again."),
@@ -18,14 +19,13 @@ os.makedirs(TMP, exist_ok=True)
 
 
 def tts(i, who, line):
-    voice, pitch = VOICES[who]
+    voice = VOICES[who]
     raw, out = f"{TMP}/{i}_raw.wav", f"{TMP}/{i}.wav"
-    subprocess.run(["RHVoice-test", "-p", voice, "-o", raw], input=line.encode(), check=True,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    # cartoon pitch-up, keep speed: raise sample rate, then slow back down
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af",
-                    f"aresample=48000,asetrate={int(48000 * pitch)},aresample=48000,atempo={1 / pitch:.4f},"
-                    "highpass=f=90,acompressor=threshold=-18dB:ratio=3", "-ac", "1", out], check=True)
+    subprocess.run(["RHVoice-test", "-p", voice, "-q", "max", "-R", "48000", "-o", raw], input=line.encode(),
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # full quality, no pitch tricks (they muffle it); light EQ for clarity
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"aresample=48000,{EQ}",
+                    "-ar", "48000", "-ac", "1", out], check=True)
     with wave.open(out) as w:
         data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
     # trim silence
