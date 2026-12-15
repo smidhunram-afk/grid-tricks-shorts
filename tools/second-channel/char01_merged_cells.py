@@ -135,8 +135,8 @@ def spreadsheet(ctx, t):
         ctx.move_to(x - w / 2 + 20, y - h + j * h / 5)
         ctx.line_to(x + w / 2 - 20, y - h + j * h / 5)
     ctx.stroke()
-    stressed = 5.0 < t < 15.0
-    look = 0.6 if t < 18 else 0.0
+    stressed = LINES[1][1] < t < LINES[4][2]
+    look = 0.6 if t < LINES[5][1] else 0.0
     eyes(ctx, x, y - h * 0.66, 88, 56, look, blinking(t, 0.7))
     if stressed:  # worried brows
         ctx.set_source_rgb(*INK)
@@ -201,15 +201,16 @@ def frame(ctx, t):
                 bubble(ctx, SHEET_X + 60, 700, line, k, tail_right=False)
             else:
                 bubble(ctx, CALC_X - 60, 640, line, k, tail_right=True)
-    if FAINT_AT + 0.4 < t < 18.0:
+    if FAINT_AT + 0.4 < t < FAINT_AT + 1.6:
         text(ctx, "*faints*", CALC_X, 1480, 60, INK, alpha=ease((t - FAINT_AT - 0.4) / 0.3))
-    if t >= 21.0:
-        k = ease((t - 21.0) / 0.4)
+    END = LINES[-1][2] + 0.2
+    if t >= END:
+        k = ease((t - END) / 0.4)
         ctx.set_source_rgba(1, 1, 1, 0.92 * k)
         rrect(ctx, 90, 520, W - 180, 520, 40)
         ctx.fill()
-        text(ctx, "Follow for more", W / 2, 680, 72, INK, alpha=k, scale=pop((t - 21.1) / 0.5))
-        text(ctx, "spreadsheet drama", W / 2, 790, 80, GREEN, alpha=k, scale=pop((t - 21.3) / 0.5))
+        text(ctx, "Follow for more", W / 2, 680, 72, INK, alpha=k, scale=pop((t - END - 0.1) / 0.5))
+        text(ctx, "spreadsheet drama", W / 2, 790, 80, GREEN, alpha=k, scale=pop((t - END - 0.3) / 0.5))
         text(ctx, "Grid Tricks", W / 2, 940, 60, GREY, alpha=k)
 
 
