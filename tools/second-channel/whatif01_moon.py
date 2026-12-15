@@ -5,8 +5,9 @@ import cairocffi as cairo
 from gt_engine import W, H, FPS, SR, TE, clamp, ease, pop, rrect, render, mux, make_music, font, text
 
 VOICE = {"star": "slt", "owl": "bdl"}  # voice 2 (woman, US) and voice 5 (man, US)
-EQ = ("highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=4,"
-      "treble=g=3:f=7000,acompressor=threshold=-20dB:ratio=3:attack=5:release=60")
+EQ = ("highpass=f=110,equalizer=f=300:t=q:w=1.5:g=-6,equalizer=f=2800:t=q:w=1.2:g=4,"
+      "equalizer=f=5000:t=q:w=1.5:g=5,aexciter=amount=2:drive=4:blend=0:freq=4500:ceil=16000,"
+      "treble=g=4:f=9000,deesser=i=0.4,acompressor=threshold=-22dB:ratio=3.5:attack=3:release=50")
 SCRIPT = [
     ("star", "What if the Moon disappeared tonight?", "hook"),
     ("owl", "First, the night gets dark. Really dark. The Moon is the brightest thing in our night sky.", "dark"),
@@ -355,7 +356,7 @@ def audio(path):
     smooth = np.convolve(present, np.ones(k) / k, mode="same")
     music = make_music(DUR, 20)  # its own track (different from the other samples)
     music /= np.max(np.abs(music)) + 1e-6
-    music *= 0.32 - 0.24 * np.clip(smooth, 0, 1)  # loud between lines, low while narrating
+    music *= 0.32 - 0.27 * np.clip(smooth, 0, 1)  # loud between lines, low while narrating
     # vanish whoosh
     L = int(1.0 * SR)
     x = np.arange(L) / SR
