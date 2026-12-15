@@ -187,8 +187,8 @@ SR = 48000
 
 
 
-# ---------------- original music: a different track per Short ----------------
-STYLES = ["lofi", "house", "synthwave", "pluck", "pop", "ambient"]
+# ---------------- original music: a different, catchy track per Short ----------------
+STYLES = ["lofi", "house", "synthwave", "pluck", "pop", "tropical"]
 PROGRESSIONS = [  # scale degrees (0-based) of chord roots, in a major key
     [5, 3, 0, 4],   # vi IV I V
     [0, 4, 5, 3],   # I V vi IV
@@ -198,54 +198,58 @@ PROGRESSIONS = [  # scale degrees (0-based) of chord roots, in a major key
     [0, 3, 5, 4],   # I IV vi V
 ]
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
+BASE_BPM = {"lofi": 92, "house": 122, "synthwave": 106, "pluck": 100, "pop": 116, "tropical": 104}
 
 
 def music_spec(music_seed):
-    """Deterministic style/tempo/key/progression for a Short number."""
+    """Deterministic style/tempo/key/progression/hook for a Short number."""
     s = int(music_seed)
     r = np.random.default_rng(s * 104729 + 7)
     style = STYLES[s % len(STYLES)]  # neighbouring Shorts always get a different style
     prog = PROGRESSIONS[int(r.integers(0, len(PROGRESSIONS)))]
     key = int(r.integers(0, 12))
-    bpm = {"lofi": 88, "house": 118, "synthwave": 100, "pluck": 92, "pop": 110, "ambient": 76}[style]
-    bpm += int(r.integers(-6, 7))
-    return {"style": style, "prog": prog, "key": key, "bpm": bpm}
+    bpm = BASE_BPM[style] + int(r.integers(-4, 5))
+    # catchy hooks repeat: a 2-bar call-and-answer motif on 8th notes (None = rest)
+    pool = [0, 2, 4, 7, 9, 12]
+    call = [int(r.choice(pool)) if r.random() > 0.25 else None for _ in range(8)]
+    call[0] = int(r.choice([0, 4, 7]))
+    answer = call[:4] + [int(r.choice(pool)) if r.random() > 0.3 else None for _ in range(3)] + [0]
+    return {"style": style, "prog": prog, "key": key, "bpm": bpm, "hook": [call, answer]}
 
 
 def make_music(dur, music_seed):
     spec = music_spec(music_seed)
     rng = np.random.default_rng(int(music_seed) * 7919 + 13)
     N = int(SR * dur)
-    out = np.zeros(N)
+    inst = np.zeros(N)   # gets the "pump"
+    drums = np.zeros(N)
     midi = lambda m: 440 * 2 ** ((m - 69) / 12)
 
-    def add(at, sig, gain):
+    def add(buf, at, sig, gain):
         i = int(at * SR)
         if 0 <= i < N:
             j = min(N, i + len(sig))
-            out[i:j] += sig[: j - i] * gain
+            buf[i:j] += sig[: j - i] * gain
 
     def tt(sec):
         return np.arange(max(1, int(sec * SR))) / SR
 
-    def env(x, a, d):
-        return np.minimum(1, x / max(a, 1e-4)) * np.exp(-x * d)
-
     def tone(f, sec, kind, decay):
         x = tt(sec)
-        if kind == "sine":
-            s = np.sin(2 * np.pi * f * x)
-        elif kind == "ep":
+        if kind == "ep":
             s = sum(np.sin(2 * np.pi * f * h * x) * np.exp(-x * (1 + h * 2)) / h for h in (1, 2, 3))
         elif kind == "saw":
             s = sum(np.sin(2 * np.pi * f * h * x) / h for h in range(1, 7))
         elif kind == "pluck":
             s = sum(np.sin(2 * np.pi * f * h * x) / (h * h) for h in range(1, 6))
-        elif kind == "bell":
-            s = np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2.76 * x)
+        elif kind == "marimba":
+            s = np.sin(2 * np.pi * f * x) + 0.35 * np.sin(2 * np.pi * f * 4 * x) * np.exp(-x * 30)
+        elif kind == "square":
+            s = np.tanh(3 * np.sin(2 * np.pi * f * x)) * 0.6
         else:
             s = np.sin(2 * np.pi * f * x)
-        return s * env(x, 0.004 if kind != "saw" else 0.03, decay)
+        a = 0.03 if kind == "saw" else 0.004
+        return s * np.minimum(1, x / a) * np.exp(-x * decay)
 
     key, bpm, style = spec["key"], spec["bpm"], spec["style"]
     beat = 60 / bpm
@@ -253,104 +257,95 @@ def make_music(dur, music_seed):
     root = 48 + key
 
     def chord(deg):
-        notes = [MAJOR[(deg + k) % 7] + 12 * ((deg + k) // 7) for k in (0, 2, 4, 6)]
-        return [root + n for n in notes]
+        return [root + MAJOR[(deg + k) % 7] + 12 * ((deg + k) // 7) for k in (0, 2, 4, 6)]
 
     kt = tt(0.3)
-    kick = np.sin(2 * np.pi * (48 + 100 * np.exp(-kt * 28)) * kt) * np.exp(-kt * 11)
+    kick = np.sin(2 * np.pi * (48 + 110 * np.exp(-kt * 30)) * kt) * np.exp(-kt * 10)
     hn = rng.standard_normal(int(0.05 * SR))
     hat = np.diff(hn, prepend=0) * np.exp(-np.arange(len(hn)) / SR * 85)
     sn = rng.standard_normal(int(0.2 * SR))
     snare = (np.diff(sn, prepend=0) * 0.6 + np.sin(2 * np.pi * 185 * np.arange(len(sn)) / SR)) * np.exp(-np.arange(len(sn)) / SR * 18)
-    clap = np.diff(sn, prepend=0) * np.exp(-np.arange(len(sn)) / SR * 25)
+    clap = np.diff(sn, prepend=0) * np.exp(-np.arange(len(sn)) / SR * 24)
+    shaker = np.diff(hn, prepend=0) * np.exp(-np.arange(len(hn)) / SR * 50)
 
-    melody_pool = [0, 2, 4, 7, 9, 12, 14]  # major pentatonic + octave
-    motif = [int(rng.integers(0, len(melody_pool))) for _ in range(8)]
-
-    for b in range(int(dur / bar) + 1):
+    lead_kind = {"lofi": "ep", "house": "pluck", "synthwave": "square", "pluck": "pluck", "pop": "ep", "tropical": "marimba"}[style]
+    nbars = int(dur / bar) + 1
+    for b in range(nbars):
         st = b * bar
-        deg = spec["prog"][b % 4]
-        c = chord(deg)
+        c = chord(spec["prog"][b % 4])
         bass_note = c[0] - 12
         if style == "lofi":
             for m in c:
-                add(st, tone(midi(m), bar, "sine", 0.6), 0.04)
-            for off in (0, beat * 1.5, beat * 2.5):
-                for m in c:
-                    add(st + off, tone(midi(m + 12), 0.6, "ep", 3), 0.03)
-            add(st, tone(midi(bass_note), beat * 1.8, "sine", 1.2), 0.16)
-            add(st + beat * 2, tone(midi(bass_note), beat * 1.8, "sine", 1.2), 0.12)
-        elif style == "house":
+                add(inst, st, tone(midi(m), bar, "sine", 0.6), 0.035)
+            add(inst, st, tone(midi(bass_note), beat * 1.8, "sine", 1.2), 0.16)
+            add(inst, st + beat * 2.5, tone(midi(bass_note), beat * 1.4, "sine", 1.2), 0.12)
+        elif style in ("house", "pop"):
             for k in range(4):
                 for m in c[:3]:
-                    add(st + k * beat + beat / 2, tone(midi(m + 12), 0.25, "pluck", 9), 0.05)
+                    add(inst, st + k * beat + beat / 2, tone(midi(m + 12), 0.28, "pluck" if style == "house" else "ep", 8), 0.05)
             for k in range(8):
-                add(st + k * beat / 2, tone(midi(bass_note), beat / 2, "saw", 7), 0.06)
+                add(inst, st + k * beat / 2, tone(midi(bass_note), beat / 2, "saw" if style == "house" else "sine", 7), 0.06 if style == "house" else 0.13)
         elif style == "synthwave":
             for m in c:
-                add(st, tone(midi(m), bar, "saw", 0.4), 0.015)
+                add(inst, st, tone(midi(m), bar, "saw", 0.4), 0.014)
             for k in range(16):
-                m = c[k % 4] + 12
-                add(st + k * beat / 4, tone(midi(m), beat / 4, "pluck", 10), 0.05)
-            for k in range(4):
-                add(st + k * beat, tone(midi(bass_note), beat * 0.9, "saw", 3), 0.07)
+                add(inst, st + k * beat / 4, tone(midi(c[k % 4] + 12), beat / 4, "pluck", 10), 0.035)
+            for k in range(8):
+                add(inst, st + k * beat / 2, tone(midi(bass_note), beat * 0.45, "saw", 5), 0.06)
         elif style == "pluck":
-            pattern = [0, 1, 2, 3, 2, 1, 2, 3]
-            for k, p in enumerate(pattern):
-                add(st + k * beat / 2, tone(midi(c[p] + 12), 0.8, "pluck", 4), 0.07)
-            add(st, tone(midi(bass_note), bar * 0.9, "sine", 0.9), 0.14)
-        elif style == "pop":
-            for k in (0, 1.5, 2, 3.5):
-                for m in c[:3]:
-                    add(st + k * beat, tone(midi(m + 12), 0.4, "ep", 5), 0.045)
+            for k, p in enumerate([0, 1, 2, 3, 2, 1, 2, 3]):
+                add(inst, st + k * beat / 2, tone(midi(c[p] + 12), 0.7, "pluck", 4), 0.05)
+            add(inst, st, tone(midi(bass_note), beat * 1.5, "sine", 1.0), 0.15)
+            add(inst, st + beat * 2, tone(midi(bass_note), beat * 1.5, "sine", 1.0), 0.12)
+        else:  # tropical: off-beat chord stabs + bouncy bass
             for k in range(4):
-                add(st + k * beat, tone(midi(bass_note), beat * 0.8, "sine", 3), 0.15)
-        else:  # ambient
-            for m in c:
-                add(st, tone(midi(m), bar * 1.1, "sine", 0.25), 0.035)
-            add(st, tone(midi(bass_note), bar, "sine", 0.3), 0.1)
-        # a short melody hook on top (every style except lofi pads are already busy)
-        if style in ("pluck", "pop", "ambient", "house") and b % 2 == 1:
-            for k, idx in enumerate(motif[:4] if b % 4 == 1 else motif[4:]):
-                note = root + 24 + melody_pool[idx]
-                add(st + k * beat, tone(midi(note), beat * 0.9, "bell" if style == "ambient" else "ep", 4), 0.045)
+                for m in c[:3]:
+                    add(inst, st + k * beat + beat / 2, tone(midi(m + 12), 0.2, "pluck", 12), 0.045)
+            for off in (0, 0.75, 1.5, 2.5, 3.0):
+                add(inst, st + off * beat, tone(midi(bass_note), beat * 0.5, "sine", 5), 0.15)
+        # the hook: plays from bar 2 onward, call on odd bars, answer on even bars
+        if b >= 1:
+            motif = spec["hook"][(b - 1) % 2]
+            for k, step in enumerate(motif):
+                if step is None:
+                    continue
+                note = root + 24 + step
+                add(inst, st + k * beat / 2, tone(midi(note), beat * 0.6, lead_kind, 5), 0.07)
 
-    nb = int(dur / beat) + 1
-    for i in range(nb):
+    for i in range(int(dur / beat) + 1):
         at = i * beat
         if style == "lofi":
             if i % 4 == 0 or i % 8 == 6:
-                add(at, kick, 0.5)
+                add(drums, at, kick, 0.5)
             if i % 4 in (1, 3):
-                add(at, snare, 0.12)
-            add(at + beat * 0.5 + 0.03, hat, 0.05)
-        elif style == "house":
-            add(at, kick, 0.6)
+                add(drums, at, snare, 0.13)
+            add(drums, at + beat * 0.5 + 0.03, hat, 0.05)
+        elif style in ("house", "pop", "tropical"):
+            add(drums, at, kick, 0.6)
             if i % 2 == 1:
-                add(at, clap, 0.2)
-            add(at + beat / 2, hat, 0.12)
+                add(drums, at, clap, 0.2)
+            add(drums, at + beat / 2, hat if style != "tropical" else shaker, 0.12)
+            if style == "tropical":
+                add(drums, at + beat * 0.25, shaker, 0.04)
+                add(drums, at + beat * 0.75, shaker, 0.04)
         elif style == "synthwave":
+            add(drums, at, kick, 0.55) if i % 2 == 0 else add(drums, at, snare, 0.22)
+            add(drums, at + beat / 2, hat, 0.06)
+        else:  # pluck
             if i % 2 == 0:
-                add(at, kick, 0.55)
+                add(drums, at, kick, 0.4)
             else:
-                add(at, snare, 0.2)
-            add(at + beat / 2, hat, 0.05)
-        elif style == "pluck":
-            if i % 4 == 0:
-                add(at, kick, 0.35)
-            add(at + beat / 2, hat, 0.04)
-        elif style == "pop":
-            if i % 2 == 0:
-                add(at, kick, 0.5)
-            else:
-                add(at, clap, 0.18)
-            add(at + beat / 2, hat, 0.07)
-        else:
-            if i % 4 == 2:
-                add(at, hat, 0.03)
+                add(drums, at, clap, 0.1)
+            add(drums, at + beat / 2, shaker, 0.06)
+
+    # side-chain "pump": instruments duck on every kick (not for lofi)
     t_all = np.arange(N) / SR
-    out *= np.clip(t_all / 1.0, 0, 1) * np.clip((dur - t_all) / 1.5, 0, 1)
-    out = np.tanh(out * 1.5) / 1.5
+    if style != "lofi":
+        phase = (t_all % beat) / beat
+        inst *= 0.55 + 0.45 * np.clip(phase / 0.35, 0, 1)
+    out = inst + drums
+    out *= np.clip(t_all / 0.6, 0, 1) * np.clip((dur - t_all) / 1.5, 0, 1)
+    out = np.tanh(out * 1.6) / 1.6
     return out
 
 

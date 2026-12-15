@@ -11,7 +11,7 @@
 
 ## Making a Short
 - Engine: `tools/gt_engine.py` (1080x1920, 30fps, dark theme, Inter font, original music + synced SFX, loudness -14 LUFS).
-- Music: every Short gets its own original track. `make_audio` picks style (lofi, house, synthwave, pluck, pop, ambient), key, tempo and chord progression from the Short's number, read from the output file name (render as `outNN`). Neighbouring Shorts always get a different style. Never hard-code `music_seed` to reuse a track. Needs `pip install cairocffi numpy --break-system-packages` and ffmpeg.
+- Music: every Short gets its own original track. `make_audio` picks style (lofi, house, synthwave, pluck, pop, tropical), a repeating melody hook,, key, tempo and chord progression from the Short's number, read from the output file name (render as `outNN`). Neighbouring Shorts always get a different style. Never hard-code `music_seed` to reuse a track. Needs `pip install cairocffi numpy --break-system-packages` and ffmpeg.
 - Copy the pattern of `tools/short02_ctrl_t.py` / `tools/short03_flash_fill.py`: hook (0-3s) → old way (3-8s) → new way with keycaps/animated sheet (8-15s) → 3 benefit ticks (15-21s) → outro "Follow for 1 Excel trick a day" + "Save this for later".
 - Run with stills first (`python3 tools/shortNN_x.py stills/x 1.5 6 10 14 18 22`), look at them, then render (`python3 tools/shortNN_x.py outNN` → `outNN.mp4`).
 - Accuracy rules: every formula, shortcut, result and version claim must be correct. Compute sheet numbers in code. If unsure a shortcut/function exists in the stated versions, pick a different trick. General Excel tips only, never financial advice.
