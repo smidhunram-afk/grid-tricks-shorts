@@ -29,8 +29,8 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 01 | XLOOKUP vs VLOOKUP | posted |
 | 02 | Ctrl+T format as table | posted |
 | 03 | Flash Fill (Ctrl+E) | queued |
-| – | UNIQUE (remove duplicates with a formula) | todo |
-| – | SUMIFS (total by supplier and month) | todo |
+| 04 | UNIQUE (remove duplicates with a formula) | queued |
+| 05 | SUMIFS (total by supplier and month) | queued |
 | – | Ctrl+; (insert today's date) | todo |
 | – | FILTER (list that updates itself) | todo |
 | – | Conditional formatting: overdue invoices in red | todo |
