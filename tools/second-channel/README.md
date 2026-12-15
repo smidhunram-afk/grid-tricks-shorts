@@ -11,3 +11,4 @@ Run from the tools/ folder so gt_engine.py is importable (copy these next to gt_
 - Under narration, duck music to about 0.05 of full scale (0.32 between lines).
 - Install: `apt-get update && apt-get install -y rhvoice rhvoice-english`
 - whatif01_moon.py: 'What if...?' sample. Star (voice 2) asks, owl (voice 5) explains; music ducks from 0.32 to 0.08 under narration; captions on screen.
+- story01_inspector.py: 'Tiny good deeds' toon story (original deadpan characters, cel-shaded look, no narration, SFX + own track).
