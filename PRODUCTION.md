@@ -6,7 +6,12 @@
 
 ## Queue rules
 - File names: `NN-short-slug.mp4` + `NN-short-slug.json`, NN = next number after the highest used (see `posted/README.md` and `queue/`). Lowercase letters, digits and hyphens only.
-- JSON: `{"title": "...", "description": "One Excel trick a day. Follow Grid Tricks for more.\nWorks in <versions>."}`. Title <= 100 chars, no hashtags, no leading number.
+- JSON: `{"title": "...", "description": "...", "tags": [...]}`.
+  - Title (<= 100 chars, no hashtags, no leading number): start with the search phrase people type, then the hook. E.g. "Excel Flash Fill: split 500 names in 1 second (Ctrl+E)". Always include "Excel" and the feature/shortcut name.
+  - Description: line 1 = one plain sentence with the keywords ("Excel tip: use X to Y..."). Blank line. "One Excel trick a day. Follow Grid Tricks for more." + the "Works in ..." line. Blank line. "Which trick should I do next? Tell me in the comments." If STORE_URL below is set, add a final line "Free Excel cheat sheet + templates: <STORE_URL>".
+  - Tags: 6-10 lowercase search terms (excel, excel tips, excel tricks, the feature name, its shortcut, excel for beginners, spreadsheet tips). Under 500 characters total.
+- STORE_URL: (not set yet)
+- Every Short ends with the comment prompt "Which trick should I do next? Tell me in the comments" (built into `outro()` in gt_engine.py).
 - Target queue size: 3 Shorts before 14 Jan 2027 (Darwin), 2 Shorts from 14 Jan 2027.
 
 ## Making a Short
@@ -18,6 +23,7 @@
 - Style: plain, natural wording. No hashtags in titles. No copyrighted music or images.
 
 ## Trick list (status)
+Order matters: work top to bottom. The weekly performance check may move tricks up the list when a topic clearly does better (e.g. more shortcuts if shortcut Shorts win).
 | # | Trick | Status |
 |---|---|---|
 | 01 | XLOOKUP vs VLOOKUP | posted |

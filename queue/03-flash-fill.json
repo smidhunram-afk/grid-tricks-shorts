@@ -1,4 +1,14 @@
 {
-  "title": "Split 500 names in 1 second with Flash Fill",
-  "description": "One Excel trick a day. Follow Grid Tricks for more.\nWorks in Excel 2013 and later."
+  "title": "Excel Flash Fill: split 500 names in 1 second (Ctrl+E)",
+  "description": "Excel tip: use Flash Fill (Ctrl+E) to split first names out of full names in one second, with no formula.\n\nOne Excel trick a day. Follow Grid Tricks for more.\nWorks in Excel 2013 and later.\n\nWhich trick should I do next? Tell me in the comments.",
+  "tags": [
+    "excel",
+    "excel tips",
+    "excel tricks",
+    "flash fill",
+    "excel shortcuts",
+    "ctrl e excel",
+    "excel for beginners",
+    "spreadsheet tips"
+  ]
 }

@@ -144,6 +144,14 @@ def outro(ctx, t, start, works_line1, works_line2):
     text(ctx, "Follow for", W / 2, 930, 86, WHITE, alpha=a, scale=pop((t - start - 0.2) / 0.5))
     text(ctx, "1 Excel trick", W / 2, 1050, 96, TEAL, alpha=a, scale=pop((t - start - 0.4) / 0.5))
     text(ctx, "a day", W / 2, 1170, 86, WHITE, alpha=a, scale=pop((t - start - 0.6) / 0.5))
+    # comment hook: asking for the next trick gets comments, which push the Short to more people
+    b = ease((t - start - 1.0) / 0.4)
+    if b > 0:
+        rrect(ctx, 110, 1290, W - 220, 190, 30)
+        ctx.set_source_rgba(1, 1, 1, 0.08 * b)
+        ctx.fill()
+        text(ctx, "Which trick should I do next?", W / 2, 1365, 50, WHITE, alpha=b, scale=pop((t - start - 1.0) / 0.5))
+        text(ctx, "Tell me in the comments", W / 2, 1440, 46, YELLOW, alpha=b)
     caption(ctx, t, "Save this for later", start + 1.4, start + 4.2, YELLOW)
 
 
