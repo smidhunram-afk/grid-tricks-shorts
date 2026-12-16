@@ -28,12 +28,12 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 |---|---|---|
 | 01 | XLOOKUP vs VLOOKUP | posted |
 | 02 | Ctrl+T format as table | posted |
-| 03 | Flash Fill (Ctrl+E) | queued |
-| 04 | UNIQUE (remove duplicates with a formula) | queued |
-| 05 | SUMIFS (total by supplier and month) | queued |
-| – | Ctrl+; (insert today's date) | todo |
-| – | FILTER (list that updates itself) | todo |
-| – | Conditional formatting: overdue invoices in red | todo |
+| 03 | Flash Fill (Ctrl+E) | posted |
+| 04 | UNIQUE (remove duplicates with a formula) | posted |
+| 05 | SUMIFS (total by supplier and month) | posted |
+| 06 | Ctrl+; (insert today's date) | queued |
+| 07 | FILTER (list that updates itself) | queued |
+| 08 | Conditional formatting: overdue invoices in red | queued |
 | – | TEXTSPLIT (Excel 365) | todo |
 | – | F4 to lock cell references ($) | todo |
 | – | Alt+= AutoSum | todo |
