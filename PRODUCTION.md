@@ -34,12 +34,12 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 06 | Ctrl+; (insert today's date) | posted |
 | 07 | FILTER (list that updates itself) | posted |
 | 08 | Conditional formatting: overdue invoices in red | posted |
-| 09 | TEXTSPLIT (Excel 365) | queued |
-| 10 | F4 to lock cell references ($) | queued |
-| 11 | Alt+= AutoSum | queued |
-| – | Go To Special > Blanks (delete blank rows) | todo |
-| – | IFERROR to hide #N/A | todo |
-| – | COUNTIFS with two conditions | todo |
+| 09 | TEXTSPLIT (Excel 365) | posted |
+| 10 | F4 to lock cell references ($) | posted |
+| 11 | Alt+= AutoSum | posted |
+| 12 | Go To Special > Blanks (delete blank rows) | queued |
+| 13 | IFERROR to hide #N/A | queued |
+| 14 | COUNTIFS with two conditions | queued |
 | – | Freeze Panes | todo |
 | – | Ctrl+Shift+L filters | todo |
 | – | Data validation drop-down list | todo |

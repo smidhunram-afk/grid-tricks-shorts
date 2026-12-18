@@ -1,0 +1,16 @@
+{
+  "title": "Excel COUNTIFS: count with two conditions in 1 formula",
+  "description": "Excel tip: use the COUNTIFS function to count rows that match two conditions, like how many tasks Ava has marked Done, with one formula that updates when the data changes.\n\nOne Excel trick a day. Follow Grid Tricks for more.\nWorks in Excel 2007 and later, and Google Sheets.\n\nWhich trick should I do next? Tell me in the comments.",
+  "tags": [
+    "excel",
+    "excel tips",
+    "excel tricks",
+    "countifs",
+    "excel countifs function",
+    "countifs multiple criteria",
+    "count with two conditions",
+    "excel formulas",
+    "excel for beginners",
+    "spreadsheet tips"
+  ]
+}
