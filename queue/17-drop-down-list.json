@@ -1,0 +1,14 @@
+{
+  "title": "Excel drop-down list: stop typos with Data Validation",
+  "description": "Excel tip: use Data Validation to make a drop-down list in your cells. Select the cells, go to Data > Data Validation, set Allow to List, then type your options in Source with commas between them.\n\nOne Excel trick a day. Follow Grid Tricks for more.\nWorks in Excel 2007 and later.\n\nWhich trick should I do next? Tell me in the comments.",
+  "tags": [
+    "excel",
+    "excel tips",
+    "excel tricks",
+    "excel drop down list",
+    "data validation excel",
+    "how to create drop down list in excel",
+    "excel for beginners",
+    "spreadsheet tips"
+  ]
+}

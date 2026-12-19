@@ -37,12 +37,12 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 09 | TEXTSPLIT (Excel 365) | posted |
 | 10 | F4 to lock cell references ($) | posted |
 | 11 | Alt+= AutoSum | posted |
-| 12 | Go To Special > Blanks (delete blank rows) | queued |
-| 13 | IFERROR to hide #N/A | queued |
-| 14 | COUNTIFS with two conditions | queued |
-| – | Freeze Panes | todo |
-| – | Ctrl+Shift+L filters | todo |
-| – | Data validation drop-down list | todo |
+| 12 | Go To Special > Blanks (delete blank rows) | posted |
+| 13 | IFERROR to hide #N/A | posted |
+| 14 | COUNTIFS with two conditions | posted |
+| 15 | Freeze Panes | queued |
+| 16 | Ctrl+Shift+L filters | queued |
+| 17 | Data validation drop-down list | queued |
 | – | TRIM to fix lookups broken by spaces | todo |
 | – | EOMONTH month-end dates | todo |
 | – | Paste Special > Values (Ctrl+Alt+V) | todo |
