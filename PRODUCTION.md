@@ -40,10 +40,10 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 12 | Go To Special > Blanks (delete blank rows) | posted |
 | 13 | IFERROR to hide #N/A | posted |
 | 14 | COUNTIFS with two conditions | posted |
-| 15 | Freeze Panes | queued |
-| 16 | Ctrl+Shift+L filters | queued |
+| 15 | Freeze Panes | posted |
+| 16 | Ctrl+Shift+L filters | posted |
 | 17 | Data validation drop-down list | queued |
-| – | TRIM to fix lookups broken by spaces | todo |
-| – | EOMONTH month-end dates | todo |
+| 18 | TRIM to fix lookups broken by spaces | queued |
+| 19 | EOMONTH month-end dates | queued |
 | – | Paste Special > Values (Ctrl+Alt+V) | todo |
 | – | SORTBY | todo |

@@ -1,0 +1,15 @@
+{
+  "title": "Excel EOMONTH: get the last day of any month in 1 formula",
+  "description": "Excel tip: use EOMONTH to get the last day of the month from any date. =EOMONTH(A2,0) gives this month's end and =EOMONTH(A2,1) gives next month's end. If you see a number, press Ctrl+Shift+# to show it as a date.\n\nOne Excel trick a day. Follow Grid Tricks for more.\nWorks in Excel 2007 and later, and Google Sheets.\n\nWhich trick should I do next? Tell me in the comments.",
+  "tags": [
+    "excel",
+    "excel tips",
+    "excel tricks",
+    "excel eomonth",
+    "last day of month excel",
+    "excel date formulas",
+    "month end date excel",
+    "excel for beginners",
+    "spreadsheet tips"
+  ]
+}
