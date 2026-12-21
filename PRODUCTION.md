@@ -9,6 +9,7 @@
 - JSON: `{"title": "...", "description": "...", "tags": [...]}`.
   - Title (<= 100 chars, no hashtags, no leading number): start with the search phrase people type, then the hook. E.g. "Excel Flash Fill: split 500 names in 1 second (Ctrl+E)". Always include "Excel" and the feature/shortcut name.
   - Description: line 1 = one plain sentence with the keywords ("Excel tip: use X to Y..."). Blank line. "One Excel trick a day. Follow Grid Tricks for more." + the "Works in ..." line. Blank line. "Which trick should I do next? Tell me in the comments." If STORE_URL below is set, add a final line "Free Excel cheat sheet + templates: <STORE_URL>".
+  - Never use < or > anywhere in the title or description: YouTube rejects the upload ("invalid video description"). Write menu paths in words, e.g. "open the Data tab and click Data Validation".
   - Tags: 6-10 lowercase search terms (excel, excel tips, excel tricks, the feature name, its shortcut, excel for beginners, spreadsheet tips). Under 500 characters total.
 - STORE_URL: (not set yet)
 - Every Short ends with the comment prompt "Which trick should I do next? Tell me in the comments" (built into `outro()` in gt_engine.py).
