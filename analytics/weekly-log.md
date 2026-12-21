@@ -28,7 +28,7 @@ Views and likes are live counts at about 7:45pm Darwin. Average % viewed comes f
 | 18 | TRIM | formula | 21 Dec | 47 | 0 | – | – | – |
 | 19 | EOMONTH | formula | 21 Dec | 10 | 1 | – | – | – |
 
-Shorts 06-16 by type (leaves out the launch-day tests and Shorts under a day old):
+Shorts 06-16 by type (leaves out Shorts 01-05 from the first two days, which had a slow start apart from XLOOKUP, and Shorts under a day old):
 
 | Type | Shorts | Avg views | Avg % viewed (weighted by views) |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Shorts 06-16 by type (leaves out the launch-day tests and Shorts under a day old
 
 What it shows (weak signal: few Shorts per type, all under 300 views):
 - Most views: Alt+= AutoSum (284). Fewest among Shorts at least a day old: Flash Fill (11).
-- Average % viewed is under 60% on 5 of the 13 Shorts with data (UNIQUE, SUMIFS, Ctrl+;, AutoSum, delete blank rows). Median 62%. Not most Shorts, so no hook change suggested yet.
+- Average % viewed is under 60% on 5 of the 13 Shorts with data (UNIQUE, SUMIFS, Ctrl+;, AutoSum, delete blank rows). Median 62.5%. Not most Shorts, so no hook change suggested yet.
 - Shortcut and tool Shorts got more views than formula ones, but shortcuts were watched for less of their length. No clear winner, so the trick list was not reordered.
 - XLOOKUP's 156% means people replayed it. It was the first upload, so some replays may be our own checks.
 - Every Short has a different track, so these numbers cannot separate the effect of the music.
