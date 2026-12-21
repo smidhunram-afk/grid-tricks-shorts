@@ -43,8 +43,9 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 14 | COUNTIFS with two conditions | posted |
 | 15 | Freeze Panes | posted |
 | 16 | Ctrl+Shift+L filters | posted |
-| 17 | Data validation drop-down list | queued |
-| 18 | TRIM to fix lookups broken by spaces | queued |
-| 19 | EOMONTH month-end dates | queued |
-| – | Paste Special > Values (Ctrl+Alt+V) | todo |
-| – | SORTBY | todo |
+| 17 | Data validation drop-down list | posted |
+| 18 | TRIM to fix lookups broken by spaces | posted |
+| 19 | EOMONTH month-end dates | posted |
+| 20 | Paste Special > Values (Ctrl+Alt+V) | queued |
+| 21 | SORTBY | queued |
+| 22 | AutoFit columns (fix ##### cells) | queued |
