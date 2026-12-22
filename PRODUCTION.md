@@ -75,6 +75,13 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 17 | Data validation drop-down list | posted |
 | 18 | TRIM to fix lookups broken by spaces | posted |
 | 19 | EOMONTH month-end dates | posted |
-| 20 | Paste Special > Values (Ctrl+Alt+V) | queued |
+| 20 | Paste Special > Values (Ctrl+Alt+V) | posted |
 | 21 | SORTBY | queued |
 | 22 | AutoFit columns (fix ##### cells) | queued |
+| 23 | Ctrl+D fill down (Ctrl+R fill right) | queued |
+| 24 | Ctrl+Arrow keys: jump to the end of your data | todo |
+| 25 | Numbers stored as text? Convert to Number (green triangle) | todo |
+| 26 | Alt+Enter: new line inside a cell | todo |
+| 27 | Remove Duplicates (Data tab) | todo |
+| 28 | Ctrl+1 Format Cells | todo |
+| 29 | TEXTJOIN to combine a list with commas | todo |

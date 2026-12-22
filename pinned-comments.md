@@ -2,6 +2,11 @@
 
 One comment per Short, newest at the top. The daily run posts each one on YouTube from the Grid Tricks channel after the Short goes live. YouTube doesn't let apps pin comments, so pin it yourself: open the Short in the YouTube Studio app, tap the three dots on the comment, choose Pin.
 
+## 23 – Excel Ctrl+D shortcut: fill a formula down in 1 second, no dragging
+```
+Do you drag formulas down or double-click the corner? Drag or double-click 👇
+```
+
 ## 22 – Excel showing hashtags instead of numbers? Fix it with AutoFit in 1 double-click
 ```
 Mouse or keyboard: how do you resize your columns? 🖱️⌨️
