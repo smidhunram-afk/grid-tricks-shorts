@@ -24,10 +24,22 @@
 - Accuracy rules: every formula, shortcut, result and version claim must be correct. Compute sheet numbers in code. If unsure a shortcut/function exists in the stated versions, pick a different trick. General Excel tips only, never financial advice.
 - Style: plain, natural wording. No hashtags in titles. No copyrighted music or images.
 
-## Long videos (trial, not posted yet)
-- Horizontal 1920x1080 problem-solving videos, about 2-3 minutes, planned weekly. Template: `tools/gt_long.py`; first sample: `tools/long01_clean_export.py`. They are NOT put in `queue/` (the Zapier workflow would post them as Shorts); posting needs Midhun's go-ahead first.
+## Long videos (weekly, Midhun uploads them himself)
+- Horizontal 1920x1080 problem-solving videos, about 2-3 minutes, one a week on top of the daily Shorts. Template: `tools/gt_long.py`; copy the pattern of `tools/long01_clean_export.py` (scenes: hook, the problem, 3-4 numbered steps, recap, outro; narration windows in `NARR`; captions with `cap`). Render stills first and check them, then render `outLNN`.
+- Never put long videos in `queue/`: the Zapier workflow would post them as Shorts. Midhun uploads them himself in YouTube Studio (decided 22 Dec 2026); don't set up automatic posting unless he asks. The weekly task sends him the video file plus a paste-ready title, description and tags, and saves the metadata as `long/LNN-slug.json` (same JSON shape and title/description rules as the Shorts, but the description ends with "New Excel fix every week, plus a quick trick every day in Shorts."). Don't commit the .mp4.
 - Narrated with a natural voice (Kokoro-82M, Apache-2.0, run locally, voice af_heart: the female voice Midhun chose on 22 Dec 2026). Setup: `pip install kokoro-onnx soundfile scipy --break-system-packages`; `npm pack kokoro-q8-shards kokoro-js@1.2.1`; join `kokoro-q8.part0-5.bin` into `kokoro-q8.onnx` (sha256 fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478); save the `voices/*.bin` files (float32, 510x1x256 each) into `voices.npz`; point `GT_TTS_DIR` at that folder.
 - Every long video uses the same theme tune (`theme_stems` in gt_long.py) so viewers recognise it; the music dips under the voice. Write narration for the ear ("A two", "sum ifs").
+
+### Long video topics (status)
+| # | Topic | Status |
+|---|---|---|
+| L01 | Clean a messy export: TRIM/PROPER, Paste Values, Remove Duplicates, UNIQUE + SUMIFS | sent 22 Dec 2026 |
+| L02 | VLOOKUP or XLOOKUP showing #N/A? The 4 usual causes and fixes (exact match, extra spaces, numbers stored as text, value really missing) | todo |
+| L03 | Build a simple monthly budget: categories, SUMIFS, over-budget in red | todo |
+| L04 | Turn a long list into a summary with a PivotTable | todo |
+| L05 | Overdue invoice tracker: days overdue with TODAY, COUNTIFS, conditional formatting | todo |
+| L06 | Compare two lists and find what's missing (XLOOKUP or COUNTIF) | todo |
+| L07 | Timesheet: add up hours past 24 with [h]:mm and work out overtime | todo |
 
 ## Trick list (status)
 Order matters: work top to bottom. The weekly performance check may move tricks up the list when a topic clearly does better (e.g. more shortcuts if shortcut Shorts win).
