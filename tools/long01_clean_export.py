@@ -441,7 +441,7 @@ SFX = dict(clicks=[24.2, 25.0, 30.4, 31.0, 39.6, 42.2, 44.4, 45.8, 54.4, 56.4, 5
 if __name__ == "__main__":
     out = sys.argv[1]
     cache = os.path.join(os.path.dirname(os.path.abspath(out)), "tts_cache")
-    voices = tts_lines([n[2] for n in NARR], cache)
+    voices = tts_lines([n[2] for n in NARR], cache, voice=os.environ.get("GT_VOICE", "af_heart"))
     tl = Timeline(NARR, voices)
     real_frame = lambda ctx, t: frame(ctx, tl.visual(t))
     print(f"length with narration: {tl.dur:.1f}s")
