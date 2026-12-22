@@ -14,6 +14,7 @@
   - Tags: 6-10 lowercase search terms (excel, excel tips, excel tricks, the feature name, its shortcut, excel for beginners, spreadsheet tips). Under 500 characters total.
 - STORE_URL: (not set yet)
 - Every Short ends with the comment prompt "Which trick should I do next? Tell me in the comments" (built into `outro()` in gt_engine.py).
+- Pinned comment (since 22 Dec 2026, Midhun asked): for every new Short, add a ready-to-copy comment at the top of `pinned-comments.md` (heading "NN – title", then the comment in a code block so it copies easily on a phone). Midhun posts and pins it himself, because YouTube doesn't let apps pin comments. Don't put it in the queue JSON. Make it specific to that Short's trick and easy to answer in one or two words (yes/no, pick one, "have you ever...?"). Don't ask "which trick next": the video and description already ask that. One emoji at most, plain friendly wording, no links.
 - Target queue size: 3 Shorts before 14 Jan 2027 (Darwin), 2 Shorts from 14 Jan 2027.
 
 ## Making a Short
