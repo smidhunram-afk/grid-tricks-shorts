@@ -44,7 +44,7 @@
 ### Long video topics (status)
 | # | Topic | Status |
 |---|---|---|
-| L01 | Clean a messy export: TRIM/PROPER, Paste Values, Remove Duplicates, UNIQUE + SUMIFS | sent 22 Dec 2026 |
+| L01 | Clean a messy export: TRIM/PROPER, Paste Values, Remove Duplicates, UNIQUE + SUMIFS | posted 22 Dec 2026 (Midhun uploaded it himself; https://www.youtube.com/watch?v=XUbXiQaNEYk) |
 | L02 | VLOOKUP or XLOOKUP showing #N/A? The 4 usual causes and fixes (exact match, extra spaces, numbers stored as text, value really missing) | todo |
 | L03 | Build a simple monthly budget: categories, SUMIFS, over-budget in red | todo |
 | L04 | Turn a long list into a summary with a PivotTable | todo |
