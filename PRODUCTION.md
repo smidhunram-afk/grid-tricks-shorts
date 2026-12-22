@@ -26,7 +26,7 @@
 
 ## Long videos (trial, not posted yet)
 - Horizontal 1920x1080 problem-solving videos, about 2-3 minutes, planned weekly. Template: `tools/gt_long.py`; first sample: `tools/long01_clean_export.py`. They are NOT put in `queue/` (the Zapier workflow would post them as Shorts); posting needs Midhun's go-ahead first.
-- Narrated with a natural voice (Kokoro-82M, Apache-2.0, run locally, voice af_heart). Setup: `pip install kokoro-onnx soundfile scipy --break-system-packages`; `npm pack kokoro-q8-shards kokoro-js@1.2.1`; join `kokoro-q8.part0-5.bin` into `kokoro-q8.onnx` (sha256 fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478); save the `voices/*.bin` files (float32, 510x1x256 each) into `voices.npz`; point `GT_TTS_DIR` at that folder.
+- Narrated with a natural voice (Kokoro-82M, Apache-2.0, run locally, voice af_heart: the female voice Midhun chose on 22 Dec 2026). Setup: `pip install kokoro-onnx soundfile scipy --break-system-packages`; `npm pack kokoro-q8-shards kokoro-js@1.2.1`; join `kokoro-q8.part0-5.bin` into `kokoro-q8.onnx` (sha256 fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478); save the `voices/*.bin` files (float32, 510x1x256 each) into `voices.npz`; point `GT_TTS_DIR` at that folder.
 - Every long video uses the same theme tune (`theme_stems` in gt_long.py) so viewers recognise it; the music dips under the voice. Write narration for the ear ("A two", "sum ifs").
 
 ## Trick list (status)
