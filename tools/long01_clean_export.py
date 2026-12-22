@@ -1,4 +1,5 @@
-"""Long video 01 (horizontal, about 2 minutes): clean a messy export in 4 steps.
+"""Long video 01 (horizontal, about 2:45 with narration): clean a messy export in 4 steps.
+Needs GT_TTS_DIR with kokoro-q8.onnx + voices.npz (see PRODUCTION.md, "Long videos").
 Run stills:  python3 tools/long01_clean_export.py stills/l1 3 12 25 45 60 66 80 88 98 108
 Render:      python3 tools/long01_clean_export.py outL01   -> outL01.mp4"""
 import sys
@@ -382,17 +383,76 @@ def frame(ctx, t):
         text(ctx, "Tell me in the comments", LW / 2, 745, 44, YELLOW, alpha=b)
 
 
+# Narration: (visual start, visual end, spoken line, delay in seconds). Windows run back to back.
+# Written for the ear: "A two" not "A2", "sum ifs" not "SUMIFS", so the voice says them clearly.
+NARR = [
+    (0, 7, "Got a messy export like this? Extra spaces, random capitals, and the same rows twice. "
+           "Let's turn it into a clean summary, in four simple steps.", 1.6),
+    (7, 8, "Here's what's wrong.", 0.1),
+    (8, 10.5, "First, hidden spaces. You can't see them, but they break lookups and totals.", 0.1),
+    (10.5, 13, "Second, the capitals are all over the place. North, north, south, all mixed up.", 0.1),
+    (13, 15.5, "Third, once the text is tidy, some of these rows turn out to be repeats.", 0.1),
+    (15.5, 19, "And on top of that, someone wants a total for each region.", 0.1),
+    (19, 20.2, "Step one. Fix the spaces and the capitals.", 0.2),
+    (20.2, 24.4, "Click a spare column, and type equals proper, open bracket, trim, A two.", 0.1),
+    (24.4, 27, "Press Enter, then double click the fill handle to copy it down.", 0.1),
+    (27, 33, "Trim removes the extra spaces, and proper gives every word one capital letter. "
+             "Do the same for the names in column B.", 0.1),
+    (33, 38, "Look at row three. Ben, with a double space, Okafor, is now simply, Ben Okafor.", 0.1),
+    (38, 39.2, "Step two. Put the clean text back.", 0.2),
+    (39.2, 42, "Select the two new columns, and press Control C to copy.", 0.1),
+    (42, 46.5, "Click A two, press Control, Alt, V, for Paste Special. Choose Values, and click OK.", 0.1),
+    (46.5, 48.8, "Now columns A and B hold the tidy text, as plain values, not formulas.", 0.1),
+    (48.8, 53, "So you can delete the helper columns. On a Mac, Paste Special is Control, Command, V.", 0.1),
+    (53, 54, "Step three. Remove the duplicates.", 0.2),
+    (54, 55.5, "Select the whole list.", 0.1),
+    (55.5, 58, "Go to the Data tab, and click Remove Duplicates.", 0.1),
+    (58, 61, "Leave every column ticked, so only rows that match completely are removed. Then click OK.", 0.1),
+    (61, 63, "These two rows are exact repeats.", 0.1),
+    (63, 66, "Excel removes them, and tells you. Two duplicates found, six unique values remain.", 0.1),
+    (66, 70, "And here's the key point. This only works because we cleaned the text first. "
+             "Before step one, Excel saw these rows as different.", 0.1),
+    (70, 72, "Step four. Totals by region.", 0.2),
+    (72, 76.6, "In E two, type equals unique, A two to A seven. It lists each region once.", 0.1),
+    (76.6, 80, "In F two, use sum ifs. Add up column C, where column A matches the region in E two.", 0.1),
+    (80, 82.6, "Press F four on each range to add the dollar signs, so they stay put when you copy it.", 0.1),
+    (82.6, 85, "Then fill it down.", 0.1),
+    (85, 90, "And there it is. A clean summary. If a sale changes, the totals update by themselves.", 0.1),
+    (90, 94, "Just note, unique needs Excel twenty twenty one, twenty twenty four, or Microsoft three six five.", 0.1),
+    (94, 95, "So, to clean any export.", 0.2),
+    (95, 96.6, "One. Proper and trim fix the text.", 0.1),
+    (96.6, 98.2, "Two. Paste it back as values.", 0.1),
+    (98.2, 99.8, "Three. Remove duplicates.", 0.1),
+    (99.8, 101, "Four. Unique and sum ifs build the totals.", 0.1),
+    (101, 104, "Save this video for the next messy file you get.", 0.1),
+    (104, 113, "If this helped, subscribe for a new Excel fix every week. "
+               "And tell me in the comments. What messy sheet should I fix next?", 0.4),
+]
+assert all(a[1] == b[0] for a, b in zip(NARR, NARR[1:])) and NARR[-1][1] == DUR
+
+SFX = dict(clicks=[24.2, 25.0, 30.4, 31.0, 39.6, 42.2, 44.4, 45.8, 54.4, 56.4, 58.2, 58.5, 58.8, 60.4,
+                   75.6, 80.3, 82.2, 83.2],
+           whooshes=[0.0, 7.0, 19.0, 38.0, 46.5, 53.0, 63.0, 70.0, 85.0, 94.0, 104.0],
+           pops=[8.0, 10.5, 13.0, 15.5, 33.0, 48.8, 63.0, 75.6, 85.0, 104.2],
+           dings=[(24.4, 1175), (31.2, 1319), (46.6, 1047), (63.2, 1319), (82.4, 1175),
+                  (95.0, 1047), (96.6, 1175), (98.2, 1319), (99.8, 1568)])
+
+
 if __name__ == "__main__":
     out = sys.argv[1]
+    cache = os.path.join(os.path.dirname(os.path.abspath(out)), "tts_cache")
+    voices = tts_lines([n[2] for n in NARR], cache)
+    tl = Timeline(NARR, voices)
+    real_frame = lambda ctx, t: frame(ctx, tl.visual(t))
+    print(f"length with narration: {tl.dur:.1f}s")
     if len(sys.argv) > 2:
-        render_long(frame, DUR, out, [float(x) for x in sys.argv[2:]])
+        render_long(real_frame, tl.dur, out, [float(x) for x in sys.argv[2:]])
     else:
-        render_long(frame, DUR, out + "_v.mp4")
-        make_audio(out + ".wav", DUR, music_seed=MUSIC,
-                   clicks=[24.2, 25.0, 30.4, 31.0, 39.6, 42.2, 44.4, 45.8, 54.4, 56.4, 58.2, 58.5, 58.8, 60.4,
-                           75.6, 80.3, 82.2, 83.2],
-                   whooshes=[0.0, 7.0, 19.0, 38.0, 46.5, 53.0, 63.0, 70.0, 85.0, 94.0, 104.0],
-                   pops=[8.0, 10.5, 13.0, 15.5, 33.0, 48.8, 63.0, 75.6, 85.0, 104.2],
-                   dings=[(24.4, 1175), (31.2, 1319), (46.6, 1047), (63.2, 1319), (82.4, 1175),
-                          (95.0, 1047), (96.6, 1175), (98.2, 1319), (99.8, 1568)])
+        render_long(real_frame, tl.dur, out + "_v.mp4")
+        sfx = sfx_track(tl.dur, clicks=[tl.real(x) for x in SFX["clicks"]],
+                        whooshes=[tl.real(x) for x in SFX["whooshes"]], pops=[tl.real(x) for x in SFX["pops"]],
+                        dings=[(tl.real(x), f) for x, f in SFX["dings"]])
+        vo, env = tl.voice_track()
+        bed, lead = theme_stems(tl.dur)
+        mix_long(out + ".wav", tl.dur, vo, env, bed, lead, sfx)
         mux(out + "_v.mp4", out + ".wav", out + ".mp4")
