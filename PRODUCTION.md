@@ -2,7 +2,7 @@
 
 ## UPLOAD PAUSE (23-24 Dec 2026, Zapier support's advice)
 - Zapier caps the YouTube upload action at 5 attempts in a rolling 24 hours on Free/Trial plans, and failed attempts count. The hourly retries kept the limit from ever clearing.
-- Until 24 Dec 2026 11:45am Darwin, keep `queue/` empty so the workflow attempts nothing. Ready Shorts wait in `hold/` (23; 22 was uploaded by Midhun in Studio on 23 Dec). The daily run on 24 Dec puts any new Short in `hold/`, not `queue/`.
+- Until 24 Dec 2026 11:45am Darwin, keep `queue/` empty so the workflow attempts nothing. Ready Shorts wait in `hold/` (23, 24, 25; 22 was uploaded by Midhun in Studio on 23 Dec). The daily run on 24 Dec puts any new Short in `hold/`, not `queue/`.
 - At 11:45am Darwin on 24 Dec, move only the lowest-numbered Short from `hold/` to `queue/` as a single test upload at the 12pm slot. If it posts, move the rest back and remove this section.
 
 ## Posting (automatic, Zapier)
@@ -83,9 +83,9 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 20 | Paste Special > Values (Ctrl+Alt+V) | posted |
 | 21 | SORTBY | posted (Midhun uploaded in Studio 23 Dec 2026 while Zapier uploads were throttled; https://www.youtube.com/watch?v=MutoUaeuX8I) |
 | 22 | AutoFit columns (fix ##### cells) | posted (Midhun uploaded in Studio 23 Dec 2026; https://www.youtube.com/watch?v=UwNfe2WNRvc) |
-| 23 | Ctrl+D fill down (Ctrl+R fill right) | queued |
-| 24 | Ctrl+Arrow keys: jump to the end of your data | todo |
-| 25 | Numbers stored as text? Convert to Number (green triangle) | todo |
+| 23 | Ctrl+D fill down (Ctrl+R fill right) | queued (in hold/; test upload at 12pm 24 Dec) |
+| 24 | Ctrl+Arrow keys: jump to the end of your data | queued (in hold/ during the upload pause) |
+| 25 | Numbers stored as text? Convert to Number (green triangle) | queued (in hold/ during the upload pause) |
 | 26 | Alt+Enter: new line inside a cell | todo |
 | 27 | Remove Duplicates (Data tab) | todo |
 | 28 | Ctrl+1 Format Cells | todo |

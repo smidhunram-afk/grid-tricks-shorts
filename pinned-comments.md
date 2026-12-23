@@ -2,6 +2,16 @@
 
 One comment per Short, newest at the top. The daily run posts each one on YouTube from the Grid Tricks channel after the Short goes live. YouTube doesn't let apps pin comments, so pin it yourself: open the Short in the YouTube Studio app, tap the three dots on the comment, choose Pin.
 
+## 25 – Excel SUM showing 0? Fix numbers stored as text with Convert to Number
+```
+Have you ever had a SUM come out as 0 and had no idea why? Yes or no 👇
+```
+
+## 24 – Excel Ctrl+Down arrow: jump to the last row of your data instantly
+```
+Be honest: do you scroll to the bottom of a big list or use the shortcut? Scroll or shortcut 👇
+```
+
 ## 23 – Excel Ctrl+D shortcut: fill a formula down in 1 second, no dragging
 ```
 Do you drag formulas down or double-click the corner? Drag or double-click 👇

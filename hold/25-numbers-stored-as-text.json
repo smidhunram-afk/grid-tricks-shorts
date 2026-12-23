@@ -1,0 +1,15 @@
+{
+  "title": "Excel SUM showing 0? Fix numbers stored as text with Convert to Number",
+  "description": "Excel tip: if SUM shows 0 and your numbers have little green triangles, they are stored as text. Select them, click the yellow warning icon and choose Convert to Number.\n\nOne Excel trick a day. Follow Grid Tricks for more.\nWorks in Excel for Windows and Mac.\n\nWhich trick should I do next? Tell me in the comments.",
+  "tags": [
+    "excel",
+    "excel tips",
+    "excel tricks",
+    "excel sum showing 0",
+    "excel numbers stored as text",
+    "excel convert to number",
+    "excel sum not working",
+    "excel for beginners",
+    "spreadsheet tips"
+  ]
+}

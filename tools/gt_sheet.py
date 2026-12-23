@@ -8,7 +8,8 @@ RH = 92
 RN = 60          # width of the row-number column
 
 
-def sheet(ctx, x0, y0, colw, rows, active=None, ants=None, t=0.0, alpha=1.0, letters="ABCDEFG", pick=()):
+def sheet(ctx, x0, y0, colw, rows, active=None, ants=None, t=0.0, alpha=1.0, letters="ABCDEFG", pick=(), rownums=None):
+    """rownums: optional list of row numbers to show instead of 1, 2, 3..."""
     """rows[r][c] = None, or (text, colour, align, bold). Row 1 is rows[0].
     active = (c0, r0, c1, r1) green box; ants = same, dashed copy border. r is the sheet row number, c from 0."""
     ctx.push_group()
@@ -41,7 +42,7 @@ def sheet(ctx, x0, y0, colw, rows, active=None, ants=None, t=0.0, alpha=1.0, let
     ctx.stroke()
     for r, row in enumerate(rows, 1):
         y = y0 + RH * r
-        text(ctx, str(r), x0 + RN / 2, y + 57, 28, MUTED)
+        text(ctx, str(rownums[r - 1] if rownums else r), x0 + RN / 2, y + 57, 21 if rownums and rownums[r - 1] > 999 else 28, MUTED)
         for c, v in enumerate(row):
             if not v or not v[0]:
                 continue
