@@ -11,6 +11,7 @@ Do you drag formulas down or double-click the corner? Drag or double-click 👇
 ```
 Mouse or keyboard: how do you resize your columns? 🖱️⌨️
 ```
+Posted on YouTube 23 Dec 2026, video UwNfe2WNRvc. Pin it: open the Short in YouTube Studio, tap the three dots on the comment, choose Pin.
 
 ## 21 – Excel SORTBY: make a list that sorts itself with 1 formula
 ```
