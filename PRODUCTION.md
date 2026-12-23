@@ -76,7 +76,7 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 18 | TRIM to fix lookups broken by spaces | posted |
 | 19 | EOMONTH month-end dates | posted |
 | 20 | Paste Special > Values (Ctrl+Alt+V) | posted |
-| 21 | SORTBY | queued |
+| 21 | SORTBY | posted (Midhun uploading manually 23 Dec 2026, Zapier upload throttled) |
 | 22 | AutoFit columns (fix ##### cells) | queued |
 | 23 | Ctrl+D fill down (Ctrl+R fill right) | queued |
 | 24 | Ctrl+Arrow keys: jump to the end of your data | todo |
