@@ -16,6 +16,7 @@ Mouse or keyboard: how do you resize your columns? 🖱️⌨️
 ```
 Be honest: do you still sort by hand every time the numbers change? Yes or no 👇
 ```
+Posted on YouTube 23 Dec 2026, video MutoUaeuX8I. Pin it: open the Short in YouTube Studio, tap the three dots on the comment, choose Pin.
 
 ## 20 – Excel paste values shortcut: copy totals without breaking formulas (Ctrl+Alt+V)
 ```
