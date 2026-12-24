@@ -83,7 +83,7 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 20 | Paste Special > Values (Ctrl+Alt+V) | posted |
 | 21 | SORTBY | posted (Midhun uploaded in Studio 23 Dec 2026 while Zapier uploads were throttled; https://www.youtube.com/watch?v=MutoUaeuX8I) |
 | 22 | AutoFit columns (fix ##### cells) | posted (Midhun uploaded in Studio 23 Dec 2026; https://www.youtube.com/watch?v=UwNfe2WNRvc) |
-| 23 | Ctrl+D fill down (Ctrl+R fill right) | queued (in hold/; test upload at 12pm 24 Dec) |
+| 23 | Ctrl+D fill down (Ctrl+R fill right) | queued (in hold/; 24 Dec test upload failed with 429, waiting for Midhun to resume) |
 | 24 | Ctrl+Arrow keys: jump to the end of your data | queued (in hold/ during the upload pause) |
 | 25 | Numbers stored as text? Convert to Number (green triangle) | queued (in hold/ during the upload pause) |
 | 26 | Alt+Enter: new line inside a cell | todo |
