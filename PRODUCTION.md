@@ -3,7 +3,7 @@
 ## UPLOAD PAUSE (23-24 Dec 2026, Zapier support's advice)
 - Zapier caps the YouTube upload action at 5 attempts in a rolling 24 hours on Free/Trial plans, and failed attempts count. The hourly retries kept the limit from ever clearing.
 - Until 24 Dec 2026 11:45am Darwin, keep `queue/` empty so the workflow attempts nothing. Ready Shorts wait in `hold/` (23, 24, 25; 22 was uploaded by Midhun in Studio on 23 Dec). The daily run on 24 Dec puts any new Short in `hold/`, not `queue/`.
-- At 11:45am Darwin on 24 Dec, move only the lowest-numbered Short from `hold/` to `queue/` as a single test upload at the 12pm slot. If it posts, move the rest back and remove this section.
+- 24 Dec test: Zapier's own throttle had cleared, but the 12pm upload of 23 failed with "429 (Too Many Requests)" (likely the shared YouTube upload quota Zapier support mentioned). Queue emptied again; waiting on Zapier support. Ready Shorts stay in `hold/` until Midhun says to resume.
 
 ## Posting (automatic, Zapier)
 - Zapier workflow "Grid Tricks – Post Next Short" checks every hour and posts at 7am, 12pm, 6pm Darwin time until 13 Jan 2027, then 12pm daily from 14 Jan 2027.
