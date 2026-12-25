@@ -1,0 +1,16 @@
+{
+  "title": "Excel VLOOKUP showing #N/A? 4 causes and how to fix each one (XLOOKUP too)",
+  "description": "Excel tip: fix VLOOKUP and XLOOKUP #N/A errors by checking the 4 usual causes: an approximate match (add FALSE as the last argument), extra spaces (wrap the lookup value in TRIM), numbers stored as text (Convert to Number), and values that really aren't in the list (add them, or show a message with IFERROR).\n\nOne Excel trick a day. Follow Grid Tricks for more.\nNew Excel fix every week, plus a quick trick every day in Shorts.\nVLOOKUP, TRIM and IFERROR work in every current version of Excel. XLOOKUP works in Excel 2021, Excel 2024 and Microsoft 365.\n\nWhich Excel error drives you mad? Tell me in the comments.",
+  "tags": [
+    "excel",
+    "excel tips",
+    "vlookup not working",
+    "vlookup n/a error",
+    "excel xlookup",
+    "excel trim",
+    "numbers stored as text",
+    "excel iferror",
+    "excel for beginners",
+    "spreadsheet tips"
+  ]
+}
