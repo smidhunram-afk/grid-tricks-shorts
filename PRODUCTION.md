@@ -4,6 +4,7 @@
 - Zapier caps the YouTube upload action at 5 attempts in a rolling 24 hours on Free/Trial plans, and failed attempts count. The hourly retries kept the limit from ever clearing.
 - Until 24 Dec 2026 11:45am Darwin, keep `queue/` empty so the workflow attempts nothing. Ready Shorts wait in `hold/` (23, 24, 25; 22 was uploaded by Midhun in Studio on 23 Dec). The daily run on 24 Dec puts any new Short in `hold/`, not `queue/`.
 - 24 Dec test: Zapier's own throttle had cleared, but the 12pm upload of 23 failed with "429 (Too Many Requests)" (likely the shared YouTube upload quota Zapier support mentioned). Queue emptied again; waiting on Zapier support. Ready Shorts stay in `hold/` until Midhun says to resume.
+- 25 Dec: a test upload of 23 at 12pm failed again (429), but the long video L02 uploaded fine through Zapier at 9pm. 26 Dec daily check: still paused, `hold/` has 3 Shorts (no new ones made), L02 added to the Formulas playlist.
 
 ## Posting (automatic, Zapier)
 - Zapier workflow "Grid Tricks – Post Next Short" checks every hour and posts at 7am, 12pm, 6pm Darwin time until 13 Jan 2027, then 12pm daily from 14 Jan 2027.
@@ -50,7 +51,7 @@
 | # | Topic | Status |
 |---|---|---|
 | L01 | Clean a messy export: TRIM/PROPER, Paste Values, Remove Duplicates, UNIQUE + SUMIFS | posted 22 Dec 2026 (Midhun uploaded it himself; https://www.youtube.com/watch?v=XUbXiQaNEYk) |
-| L02 | VLOOKUP or XLOOKUP showing #N/A? The 4 usual causes and fixes (exact match, extra spaces, numbers stored as text, value really missing) | | posted 25 Dec 2026 (uploaded via Zapier; https://www.youtube.com/watch?v=Hj8verInRbI) |
+| L02 | VLOOKUP or XLOOKUP showing #N/A? The 4 usual causes and fixes (exact match, extra spaces, numbers stored as text, value really missing) | posted 25 Dec 2026 (uploaded via Zapier; https://www.youtube.com/watch?v=Hj8verInRbI) |
 | L03 | Build a simple monthly budget: categories, SUMIFS, over-budget in red | todo |
 | L04 | Turn a long list into a summary with a PivotTable | todo |
 | L05 | Overdue invoice tracker: days overdue with TODAY, COUNTIFS, conditional formatting | todo |
