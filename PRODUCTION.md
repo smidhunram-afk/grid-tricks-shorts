@@ -11,6 +11,7 @@
 - It takes the lowest-named `queue/NN-slug.mp4`, uses `queue/NN-slug.json` (`title`, `description`) for the YouTube title/description, posts it public, then deletes both files from `queue/`.
 
 ## Queue rules
+- Uploads resumed on 26 Dec 2026 after YouTube's 429 block. If `hold/` has Shorts, move them into `queue/` first (lowest number first) before making new ones, and count them towards the queue target. If uploads start failing with 429 again, move queued Shorts back to `hold/` and tell Midhun.
 - File names: `NN-short-slug.mp4` + `NN-short-slug.json`, NN = next number after the highest used (see `posted/README.md` and `queue/`). Lowercase letters, digits and hyphens only.
 - JSON: `{"title": "...", "description": "...", "tags": [...]}`.
   - Title (<= 100 chars, no hashtags, no leading number): start with the search phrase people type, then the hook. E.g. "Excel Flash Fill: split 500 names in 1 second (Ctrl+E)". Always include "Excel" and the feature/shortcut name.
