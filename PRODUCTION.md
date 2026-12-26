@@ -1,6 +1,6 @@
 # Grid Tricks – how Shorts are made and posted
 
-## UPLOAD PAUSE (23-24 Dec 2026, Zapier support's advice)
+## UPLOAD PAUSE (23-26 Dec 2026, over: uploads resumed 26 Dec, kept for history)
 - Zapier caps the YouTube upload action at 5 attempts in a rolling 24 hours on Free/Trial plans, and failed attempts count. The hourly retries kept the limit from ever clearing.
 - Until 24 Dec 2026 11:45am Darwin, keep `queue/` empty so the workflow attempts nothing. Ready Shorts wait in `hold/` (23, 24, 25; 22 was uploaded by Midhun in Studio on 23 Dec). The daily run on 24 Dec puts any new Short in `hold/`, not `queue/`.
 - 24 Dec test: Zapier's own throttle had cleared, but the 12pm upload of 23 failed with "429 (Too Many Requests)" (likely the shared YouTube upload quota Zapier support mentioned). Queue emptied again; waiting on Zapier support. Ready Shorts stay in `hold/` until Midhun says to resume.
@@ -85,10 +85,10 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 20 | Paste Special > Values (Ctrl+Alt+V) | posted |
 | 21 | SORTBY | posted (Midhun uploaded in Studio 23 Dec 2026 while Zapier uploads were throttled; https://www.youtube.com/watch?v=MutoUaeuX8I) |
 | 22 | AutoFit columns (fix ##### cells) | posted (Midhun uploaded in Studio 23 Dec 2026; https://www.youtube.com/watch?v=UwNfe2WNRvc) |
-| 23 | Ctrl+D fill down (Ctrl+R fill right) | queued (in hold/; 24 Dec test upload failed with 429, waiting for Midhun to resume) |
-| 24 | Ctrl+Arrow keys: jump to the end of your data | queued (in hold/ during the upload pause) |
-| 25 | Numbers stored as text? Convert to Number (green triangle) | queued (in hold/ during the upload pause) |
-| 26 | Alt+Enter: new line inside a cell | todo |
+| 23 | Ctrl+D fill down (Ctrl+R fill right) | posted (26 Dec 2026 8pm via Zapier; https://www.youtube.com/watch?v=9nDBM7m_dxk) |
+| 24 | Ctrl+Arrow keys: jump to the end of your data | queued |
+| 25 | Numbers stored as text? Convert to Number (green triangle) | queued |
+| 26 | Alt+Enter: new line inside a cell | queued |
 | 27 | Remove Duplicates (Data tab) | todo |
 | 28 | Ctrl+1 Format Cells | todo |
 | 29 | TEXTJOIN to combine a list with commas | todo |

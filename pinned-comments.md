@@ -2,6 +2,11 @@
 
 One comment per Short, newest at the top. The daily run posts each one on YouTube from the Grid Tricks channel after the Short goes live. YouTube doesn't let apps pin comments, so pin it yourself: open the Short in the YouTube Studio app, tap the three dots on the comment, choose Pin.
 
+## 26 – Excel new line in a cell? Enter jumps down, so press Alt+Enter instead
+```
+Did you know about Alt+Enter, or have you been fighting the Enter key for years? Knew it or new to me 👇
+```
+
 ## 25 – Excel SUM showing 0? Fix numbers stored as text with Convert to Number
 ```
 Have you ever had a SUM come out as 0 and had no idea why? Yes or no 👇
@@ -16,6 +21,7 @@ Be honest: do you scroll to the bottom of a big list or use the shortcut? Scroll
 ```
 Do you drag formulas down or double-click the corner? Drag or double-click 👇
 ```
+Posted on YouTube 27 Dec 2026, video 9nDBM7m_dxk. Pin it: open the Short in YouTube Studio, tap the three dots on the comment, choose Pin.
 
 ## 22 – Excel showing hashtags instead of numbers? Fix it with AutoFit in 1 double-click
 ```
