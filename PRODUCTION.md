@@ -65,6 +65,7 @@
 
 ## Trick list (status)
 Order matters: work top to bottom. The weekly performance check may move tricks up the list when a topic clearly does better (e.g. more shortcuts if shortcut Shorts win).
+Performance note (28 Dec 2026 check): keyboard-shortcut Shorts get the most views two weeks running (avg 249 vs 184 for formulas and 177 for tools, Shorts 06-22), so shortcuts are moved up; formula Shorts are watched for longer (66% vs 58%), so keep mixing them in.
 | # | Trick | Status |
 |---|---|---|
 | 01 | XLOOKUP vs VLOOKUP | posted |
@@ -93,6 +94,10 @@ Order matters: work top to bottom. The weekly performance check may move tricks 
 | 24 | Ctrl+Arrow keys: jump to the end of your data | queued (in hold/ during the 28 Dec upload pause) |
 | 25 | Numbers stored as text? Convert to Number (green triangle) | queued (in hold/ during the 28 Dec upload pause) |
 | 26 | Alt+Enter: new line inside a cell | queued (in hold/ during the 28 Dec upload pause) |
-| 27 | Remove Duplicates (Data tab) | todo |
-| 28 | Ctrl+1 Format Cells | todo |
-| 29 | TEXTJOIN to combine a list with commas | todo |
+| 27 | Ctrl+1 Format Cells | todo |
+| 28 | Excel showing formulas instead of results? Ctrl+` (show/hide formulas) | todo |
+| 29 | Ctrl+Space / Shift+Space: select a whole column or row | todo |
+| 30 | Ctrl+Shift+= / Ctrl+-: insert or delete rows in 1 second | todo |
+| 31 | Remove Duplicates (Data tab) | todo |
+| 32 | TEXTJOIN to combine a list with commas | todo |
+| 33 | Ctrl+Shift+$ / Ctrl+Shift+%: currency and percent format in 1 second | todo |
