@@ -12,6 +12,7 @@
 - 29 Dec daily run: still paused. `queue/` empty, so the hourly Zapier runs all finished without trying an upload; nothing posted on 28 Dec. `hold/` still has 24, 25, 26 (3 = queue target), so no new Shorts made. No new public videos, no viewer comments, playlists already complete.
 - 30 Dec daily run: still paused. `queue/` empty, all hourly Zapier runs finished without an upload attempt; nothing posted on 29 Dec. `hold/` still has 24, 25, 26, so no new Shorts made. No new public videos or viewer comments.
 - 31 Dec daily run: still paused. `queue/` empty, all hourly Zapier runs finished without an upload attempt; nothing posted on 30 Dec. `hold/` still has 24, 25, 26, so no new Shorts made. No new public videos or viewer comments; playlists and pinned comments already up to date.
+- 1 Jan 2027 daily run: still paused. `queue/` empty, all hourly Zapier runs finished without an upload attempt; nothing posted on 31 Dec. `hold/` still has 24, 25, 26, so no new Shorts made. No new public videos or viewer comments; playlists and pinned comments already up to date.
 
 ## Posting (automatic, Zapier)
 - Zapier workflow "Grid Tricks – Post Next Short" checks every hour and posts at 7am, 12pm, 6pm Darwin time until 13 Jan 2027, then 12pm daily from 14 Jan 2027.
