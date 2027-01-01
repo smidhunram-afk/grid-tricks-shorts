@@ -1,0 +1,16 @@
+{
+  "title": "Always over budget? Build an Excel monthly budget that turns red when you overspend",
+  "description": "Excel tip: build a simple monthly budget in 4 steps. List your categories and budget, add a Data Validation drop-down so category names always match, use SUMIFS to add up what you spent in each category and Budget minus Spent for what's left, then use Conditional Formatting (Highlight Cells Rules, Less Than 0) to turn overspent categories red.\n\nOne Excel trick a day. Follow Grid Tricks for more.\nNew Excel fix every week, plus a quick trick every day in Shorts.\nEverything in this video works in every current version of Excel.\n\nWhat do you track in Excel? Tell me in the comments.",
+  "tags": [
+    "excel",
+    "excel tips",
+    "excel budget",
+    "monthly budget excel",
+    "excel sumifs",
+    "excel drop down list",
+    "conditional formatting excel",
+    "excel for beginners",
+    "spreadsheet tips",
+    "personal budget spreadsheet"
+  ]
+}
