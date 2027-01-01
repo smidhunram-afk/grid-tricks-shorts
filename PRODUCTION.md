@@ -13,6 +13,7 @@
 - 30 Dec daily run: still paused. `queue/` empty, all hourly Zapier runs finished without an upload attempt; nothing posted on 29 Dec. `hold/` still has 24, 25, 26, so no new Shorts made. No new public videos or viewer comments.
 - 31 Dec daily run: still paused. `queue/` empty, all hourly Zapier runs finished without an upload attempt; nothing posted on 30 Dec. `hold/` still has 24, 25, 26, so no new Shorts made. No new public videos or viewer comments; playlists and pinned comments already up to date.
 - 1 Jan 2027 daily run: still paused. `queue/` empty, all hourly Zapier runs finished without an upload attempt; nothing posted on 31 Dec. `hold/` still has 24, 25, 26, so no new Shorts made. No new public videos or viewer comments; playlists and pinned comments already up to date.
+- 2 Jan 2027 daily run: still paused. `queue/` empty, all hourly Zapier runs finished without an upload attempt; no Shorts posted on 1 Jan (long video L03 uploaded fine through Zapier that evening). `hold/` still has 24, 25, 26, so no new Shorts made. Added L03 to the Formulas playlist. No viewer comments.
 
 ## Posting (automatic, Zapier)
 - Zapier workflow "Grid Tricks – Post Next Short" checks every hour and posts at 7am, 12pm, 6pm Darwin time until 13 Jan 2027, then 12pm daily from 14 Jan 2027.
@@ -61,7 +62,7 @@
 |---|---|---|
 | L01 | Clean a messy export: TRIM/PROPER, Paste Values, Remove Duplicates, UNIQUE + SUMIFS | posted 22 Dec 2026 (Midhun uploaded it himself; https://www.youtube.com/watch?v=XUbXiQaNEYk) |
 | L02 | VLOOKUP or XLOOKUP showing #N/A? The 4 usual causes and fixes (exact match, extra spaces, numbers stored as text, value really missing) | posted 25 Dec 2026 (uploaded via Zapier; https://www.youtube.com/watch?v=Hj8verInRbI) |
-| L03 | Build a simple monthly budget: categories, SUMIFS, over-budget in red | posted 1 Jan 2027 (uploaded via Zapier; https://www.youtube.com/watch?v=UCP5YkOiNIQ) |
+| L03 | Build a simple monthly budget: categories, SUMIFS, over-budget in red | posted 1 Jan 2027 (uploaded via Zapier; https://www.youtube.com/watch?v=UCP5YkOiNIQ; in Formulas playlist) |
 | L04 | Turn a long list into a summary with a PivotTable | todo |
 | L05 | Overdue invoice tracker: days overdue with TODAY, COUNTIFS, conditional formatting | todo |
 | L06 | Compare two lists and find what's missing (XLOOKUP or COUNTIF) | todo |
